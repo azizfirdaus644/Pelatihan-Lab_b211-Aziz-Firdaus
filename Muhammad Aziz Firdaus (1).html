@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Aziz Firdaus</title>
+<meta name="claude:search" content="CV portofolio Muhammad Aziz Firdaus, mahasiswa Teknik Komputer ITS 2025. Satu halaman gelap bergaya sisi gelap dengan bilah merah menyala, dengan latar bintang interaktif, demo mini slingshot dan Dijkstra, prestasi Valorant, pelatihan, dan keahlian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{--void:#000;--hull:#111317;--line:#23262d;--steel:#8d939e;--white:#eceef1;--saber:#ff2a36}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+html{background:var(--void)}
+body{overflow-x:hidden;color:var(--white);font:300 17px/1.65 Barlow,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover{color:var(--saber)}
+:focus-visible{outline:2px solid var(--saber);outline-offset:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:Michroma,sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--saber);box-shadow:0 0 12px 2px var(--saber);transform-origin:left;transform:scaleX(0);z-index:5}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,42,54,.13),transparent 65%);pointer-events:none;z-index:-1;opacity:0}
+button{font:400 15px Barlow,system-ui,sans-serif;color:var(--white);background:rgba(17,19,23,.8);border:1px solid var(--line);padding:8px 18px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+button:hover{border-color:var(--saber);box-shadow:0 0 14px rgba(255,42,54,.45)}
+.js .rv{opacity:0;transform:translateY(28px)}
+.js .rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+</style>
+<canvas id="sky" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+
+<style>
+nav{align-items:center;display:flex;flex-wrap:wrap;gap:24px;justify-content:flex-end;padding-top:24px;font-size:15px}
+nav a{text-decoration:none;color:var(--steel)}
+header{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+h1{font-size:clamp(28px,6.4vw,60px);line-height:1.3}
+.blade{display:flex;align-items:center;margin:20px 0 12px;height:38px;width:100%;padding:0;border:0;background:none}
+.blade:hover{box-shadow:none}.blade:hover .hilt{filter:brightness(1.5)}
+.blade.off .beam{animation:retract .35s ease-in forwards}
+@keyframes retract{to{transform:scaleX(0);opacity:0}}
+.beam::after{content:"";display:block;height:100%;animation:hum .12s infinite alternate;box-shadow:0 0 16px 3px rgba(255,42,54,.5)}
+@keyframes hum{to{opacity:.4}}
+.hint{font-size:14px!important;color:var(--steel);margin:0 0 20px}
+#typed{color:var(--saber);min-height:1.65em;margin-top:18px;font-size:17px}
+.hilt{width:74px;height:14px;flex:none;border-radius:2px;background:repeating-linear-gradient(90deg,#9aa0aa 0 3px,#2b2e35 3px 8px)}
+.beam{height:5px;flex:1;border-radius:0 6px 6px 0;background:#fff;box-shadow:0 0 6px 2px var(--saber),0 0 22px 6px rgba(255,42,54,.6),0 0 60px 10px rgba(255,42,54,.25);transform-origin:left;animation:ignite .7s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ignite{from{transform:scaleX(0);opacity:0}1%{opacity:1}to{transform:scaleX(1)}}
+header p{max-width:54ch;color:var(--steel);font-size:19px}
+header p strong{display:block;color:var(--white);font-weight:400;font-size:22px;margin-bottom:8px}
+</style>
+<div class="wrap">
+  <nav aria-label="Navigasi">
+    <a href="#proyek">Proyek</a><a href="#prestasi">Prestasi</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><button id="warp" type="button">Hyperspace</button>
+  </nav>
+  <header>
+    <h1>Muhammad<br>Aziz Firdaus</h1>
+    <button class="blade" id="saber" type="button" aria-pressed="true" aria-label="Nyalakan atau matikan saber"><span class="hilt"></span><span class="beam"></span></button>
+    <p class="hint">Klik saber-nya. Klik area kosong untuk mendorong bintang.</p>
+    <p><strong>Mahasiswa Teknik Komputer ITS, angkatan 2025</strong>Membangun program dengan C++ dan Python, dari computer vision sampai socket programming. Di luar kelas, bertanding Valorant untuk HDE.</p>
+    <p id="typed" aria-hidden="true"></p>
+  </header>
+</div>
+
+<style>
+section{border-top:1px solid var(--line);padding:72px 0}
+h2{font-size:20px;margin-bottom:36px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+article{background:rgba(17,19,23,.88);padding:28px;border-left:2px solid var(--saber);min-width:0;transition:box-shadow .3s,opacity .7s,transform .25s!important}
+article:hover{box-shadow:0 0 34px rgba(255,42,54,.22)}
+.demo{display:block;width:100%;height:230px;margin-top:20px;background:#000;border:1px solid var(--line);cursor:pointer}
+#sling{touch-action:none;cursor:grab}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--steel)}
+h3{font-weight:600;font-size:21px;line-height:1.35;margin-bottom:12px}
+article p{color:var(--steel)}
+article .stack{margin-top:18px;color:var(--white);font-size:15px}
+</style>
+<section id="proyek"><div class="wrap">
+  <h2>Proyek</h2>
+  <div class="projects">
+    <article>
+      <h3>Trash VS Garbage</h3>
+      <p>Game slingshot 2D yang dikendalikan lewat gestur tangan. Backend Python membaca gerakan tangan dan mengirimnya ke game C++ melalui TCP socket. Deteksi berbasis OpenCV dipakai agar tetap lancar di perangkat tanpa GPU.</p>
+      <p class="stack">C++ (WinBGIm), Python, OpenCV, TCP socket. Dikerjakan sendiri.</p>
+      <canvas class="demo" id="sling" tabindex="0" aria-label="Demo slingshot. Tarik bola lalu lepas, atau tekan spasi untuk menembak."></canvas>
+      <div class="bar"><span><span id="score" aria-live="polite">Tarik bola, lalu lepas.</span> (Hanya Ilustrasi)</span><button type="button" id="reset">Ulangi</button></div>
+    </article>
+    <article>
+      <h3>Pencari Rute Tercepat</h3>
+      <p>Program pencarian rute tercepat berbasis peta dengan algoritma Dijkstra, dikerjakan sebagai tugas mata kuliah Matematika Diskrit.</p>
+      <p class="stack">Algoritma Dijkstra, teori graf. Dikerjakan sendiri.</p>
+      <canvas class="demo" id="graph" aria-label="Demo Dijkstra. Klik planet tujuan untuk melihat rute terpendek."></canvas>
+      <div class="bar"><span><span id="dist" aria-live="polite">Klik planet tujuan.</span> (Hanya Ilustrasi)</span><button type="button" id="rand">Rute acak</button></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.wins{list-style:none}
+.wins li:hover{background:linear-gradient(90deg,rgba(255,42,54,.18),transparent);padding-left:14px}
+.wins li{transition:opacity .7s,transform .7s,padding .25s!important;display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rank{font-weight:600}
+.first .rank{color:var(--saber)}
+.year{color:var(--steel);font-variant-numeric:tabular-nums}
+.note{margin-bottom:24px;color:var(--steel)}
+@media (max-width:560px){.wins li{grid-template-columns:90px 1fr}.year{grid-column:2}.year:empty{display:none}}
+</style>
+<section id="prestasi"><div class="wrap">
+  <h2>Prestasi</h2>
+  <p class="note">Atlet esport HDE, divisi Valorant, 2025–2026.</p>
+  <ul class="wins">
+    <li class="first"><span class="rank">Juara 1</span><span>HDE Space (Valorant)</span><span class="year">2025 dan 2026</span></li>
+    <li><span class="rank">Juara 2</span><span>Elite X Pesraf (Valorant)</span><span class="year">2026</span></li>
+    <li><span class="rank">Juara 3</span><span>Mabacup ITS (Valorant)</span><span class="year">2025</span></li>
+    <li><span class="rank">Juara 3</span><span>Electrolympic UPNVJ (Valorant)</span><span class="year">2025</span></li>
+  </ul>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px}
+.cols ul{list-style:none}
+.cols li{padding:8px 0;color:var(--steel)}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.cols .skills li{border:1px solid var(--line);padding:6px 16px;color:var(--white);background:#000;animation:float 4s ease-in-out infinite alternate;transition:border-color .2s,box-shadow .2s,scale .2s}
+.skills li:nth-child(even){animation-delay:-2s!important}
+.skills li:hover{border-color:var(--saber)!important;box-shadow:0 0 16px rgba(255,42,54,.6);scale:1.1}
+@keyframes float{to{transform:translateY(-8px)}}
+</style>
+<section id="pengalaman"><div class="wrap cols">
+  <div>
+    <h2>Pengalaman</h2>
+    <ul>
+      <li>Pelatihan LKMM Pra-TD FTEIC VI</li>
+      <li>Pelatihan LKMW FTEIC</li>
+      <li>Praktikum Workshop Telematika</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Keahlian</h2>
+    <ul class="skills">
+      <li>C++</li><li>Python</li><li>Computer vision</li><li>Socket programming</li><li>LaTeX</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:72px 0}
+footer a{font-size:20px;overflow-wrap:anywhere}
+.contact{list-style:none}.contact li{padding:8px 0}.contact button{margin-left:8px}
+footer small{display:block;margin-top:48px;color:var(--steel)}
+</style>
+<footer id="kontak"><div class="wrap">
+  <h2>Kontak</h2>
+  <ul class="contact">
+    <li><a href="https://www.instagram.com/mhdazizfrds/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.linkedin.com/in/aziz-firdaus-3740bb392/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="mailto:azizfirdaus644@gmail.com">azizfirdaus644@gmail.com</a> <button type="button" id="copy">Salin email</button></li>
+  </ul>
+  <small>Muhammad Aziz Firdaus, 2026</small>
+</div></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches, RED='#ff2a36';
+const fit=(c)=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,w,h]};
+const dot=(x,px,py,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+const line=(x,a,b,c,d,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
+
+/* bintang */
+const sky=$('sky'),stars=Array.from({length:260},()=>({x:Math.random(),y:Math.random(),z:.2+Math.random()*.8,p:Math.random()*7,vx:0,vy:0,ox:0,oy:0}));
+let mx=0,my=0,warp=0,shoot=null,rings=[];
+function drawSky(t){
+  const[x,w,h]=fit(sky);x.clearRect(0,0,w,h);
+  const speed=warp>t?1:0;
+  for(const s of stars){
+    s.ox+=s.vx;s.oy+=s.vy;s.vx=(s.vx-s.ox*.012)*.93;s.vy=(s.vy-s.oy*.012)*.93;
+    let px=s.x*w+mx*s.z*26+s.ox, py=((s.y*h-scrollY*s.z*.15)%h+h)%h+my*s.z*26+s.oy;
+    if(speed){
+      const dx=s.x-.5,dy=s.y-.5;s.x+=dx*.035*s.z;s.y+=dy*.035*s.z;
+      if(s.x<0||s.x>1||s.y<0||s.y>1){s.x=.5+(Math.random()-.5)*.3;s.y=.5+(Math.random()-.5)*.3}
+      line(x,px,py,px-dx*140*s.z,py-dy*140*s.z,'rgba(220,230,255,.8)',s.z*1.6);
+    } else dot(x,px,py,s.z*1.4,`rgba(235,238,245,${.35+.55*Math.abs(Math.sin(t/900+s.p))})`);
+  }
+  if(!shoot&&Math.random()<.006)shoot={x:Math.random()*w,y:Math.random()*h*.4,l:0};
+  if(shoot){shoot.l+=1;shoot.x+=11;shoot.y+=5;line(x,shoot.x,shoot.y,shoot.x-70,shoot.y-32,`rgba(255,255,255,${1-shoot.l/50})`,1.5);if(shoot.l>50)shoot=null}
+  rings=rings.filter(r=>{r.r+=9;x.strokeStyle=`rgba(255,42,54,${Math.max(0,1-r.r/260)*.7})`;x.lineWidth=2;x.beginPath();x.arc(r.x,r.y,r.r,0,7);x.stroke();return r.r<260});
+}
+addEventListener('pointermove',e=>{if(still)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=$('glow');g.style.opacity=1;g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+addEventListener('click',e=>{
+  if(still||e.target.closest('a,button,canvas,article'))return;
+  rings.push({x:e.clientX,y:e.clientY,r:4});
+  for(const s of stars){const dx=s.x*innerWidth-e.clientX,dy=((s.y*innerHeight-scrollY*s.z*.15)%innerHeight+innerHeight)%innerHeight-e.clientY,d=Math.hypot(dx,dy)||1;if(d<240){const f=(240-d)/18;s.vx+=dx/d*f;s.vy+=dy/d*f}}
+});
+$('warp').onclick=()=>{warp=performance.now()+2500};
+
+/* saber + suara sintetis */
+let ac;
+$('saber').onclick=e=>{
+  const b=e.currentTarget,off=b.classList.toggle('off');b.setAttribute('aria-pressed',!off);
+  try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='sawtooth';
+    o.frequency.setValueAtTime(off?190:60,n);o.frequency.exponentialRampToValueAtTime(off?45:170,n+.35);
+    g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.6);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.6)}catch(_){}
+};
+
+/* teks mengetik */
+const words=['Computer vision','Socket programming','Game development C++','Atlet Valorant HDE'];
+let wi=0,ci=0,dir=1;
+(function type(){const w=words[wi];ci+=dir;$('typed').textContent='> '+w.slice(0,ci)+'_';let d=dir>0?70:35;
+  if(ci===w.length){dir=-1;d=1600}else if(ci===0){dir=1;wi=(wi+1)%words.length}if(!still)setTimeout(type,d);else $('typed').textContent=words.join(', ')})();
+
+/* reveal, progress, tilt */
+if(!still&&'IntersectionObserver'in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('h2,article,.wins li,.cols>div,.contact li').forEach((el,i)=>{el.classList.add('rv');if(el.tagName==='LI')el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+}
+const prog=()=>$('progress').style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`;
+addEventListener('scroll',prog,{passive:true});prog();
+if(!still&&matchMedia('(hover:hover)').matches)document.querySelectorAll('article').forEach(a=>{
+  a.onpointermove=e=>{if(e.buttons||e.target.tagName==='CANVAS'){a.style.transform='none';return}const r=a.getBoundingClientRect();a.style.transform=`perspective(900px) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*5}deg) rotateY(${(e.clientX-r.left-r.width/2)/r.width*5}deg)`};
+  a.onpointerleave=()=>a.style.transform='';
+});
+
+/* demo slingshot */
+const sl=$('sling'),A={x:70,y:165};let ball={...A},v=null,drag=false,boxes=[],shots=0;
+function reset(){const w=sl.clientWidth;boxes=[];for(let c=0;c<3;c++)for(let r=0;r<4-c;r++)boxes.push({x:w-100+c*26,y:205-r*24});ball={...A};v=null;shots=0;$('score').textContent='Tarik bola, lalu lepas.'}
+const local=e=>{const r=sl.getBoundingClientRect();return{x:(e.clientX-r.left)*sl.clientWidth/r.width,y:(e.clientY-r.top)*sl.clientHeight/r.height}};
+function pull(p){let dx=p.x-A.x,dy=p.y-A.y,d=Math.hypot(dx,dy),k=d>60?60/d:1;ball={x:A.x+dx*k,y:A.y+dy*k}}
+function fire(){v={x:(A.x-ball.x)*.2,y:(A.y-ball.y)*.2};shots++;$('score').textContent=`Tembakan ke-${shots}.`}
+sl.onpointerdown=e=>{if(v)return;drag=true;sl.setPointerCapture(e.pointerId);pull(local(e))};
+sl.onpointermove=e=>{if(drag)pull(local(e))};
+sl.onpointerup=()=>{if(!drag)return;drag=false;if(Math.hypot(ball.x-A.x,ball.y-A.y)>8)fire();else ball={...A}};
+sl.onpointercancel=()=>{drag=false;ball={...A}};
+sl.onkeydown=e=>{if(e.key===' '){e.preventDefault();if(!v){ball={x:A.x-45,y:A.y+32};fire()}}};
+$('reset').onclick=reset;
+function drawSling(){
+  const[x,w,h]=fit(sl);x.clearRect(0,0,w,h);
+  if(v){v.y+=.35;ball.x+=v.x;ball.y+=v.y;
+    const n=boxes.length;boxes=boxes.filter(b=>Math.hypot(b.x+11-ball.x,b.y+11-ball.y)>21);
+    if(boxes.length<n){v.x*=.85;$('score').textContent=boxes.length?`Sisa ${boxes.length} sampah, ${shots} tembakan.`:`Bersih dalam ${shots} tembakan!`}
+    if(ball.x>w+20||ball.y>h+20){ball={...A};v=null}}
+  line(x,A.x,A.y,A.x,h,'#8d939e',6);
+  if(!v)line(x,A.x,A.y,ball.x,ball.y,RED,2);
+  for(const b of boxes){x.strokeStyle='#8d939e';x.lineWidth=1.5;x.strokeRect(b.x,b.y,22,22);line(x,b.x+5,b.y+7,b.x+17,b.y+7,RED,1.5)}
+  dot(x,ball.x,ball.y,10,RED);dot(x,ball.x-3,ball.y-3,3,'#fff');
+}
+
+/* demo Dijkstra */
+const gc=$('graph'),N=[[.08,.55],[.27,.2],[.3,.82],[.5,.47],[.67,.15],[.7,.8],[.92,.45]];
+const E=[[0,1],[0,2],[0,3],[1,3],[1,4],[2,3],[2,5],[3,4],[3,5],[4,6],[5,6]];
+const len=(a,b)=>Math.round(Math.hypot((N[a][0]-N[b][0])*100,(N[a][1]-N[b][1])*60));
+let path=[],t0=0,target=0;
+function route(to){
+  const d=N.map(()=>1/0),prev=[],Q=new Set(N.keys());d[0]=0;
+  while(Q.size){const u=[...Q].reduce((a,b)=>d[b]<d[a]?b:a);Q.delete(u);
+    for(const[a,b]of E){const n=a===u?b:b===u?a:-1;if(Q.has(n)&&d[u]+len(u,n)<d[n]){d[n]=d[u]+len(u,n);prev[n]=u}}}
+  path=[to];while(path[0]!==0)path.unshift(prev[path[0]]);
+  target=to;t0=performance.now();$('dist').textContent=`Jarak terpendek: ${d[to]} parsec, ${path.length-1} lompatan.`;
+}
+const pos=(i,w,h)=>[N[i][0]*w,N[i][1]*h];
+gc.onclick=e=>{const r=gc.getBoundingClientRect();let best=1,bd=34;for(let i=1;i<N.length;i++){const[px,py]=pos(i,r.width,r.height),d=Math.hypot(e.clientX-r.left-px,e.clientY-r.top-py);if(d<bd){bd=d;best=i}}if(bd<34)route(best)};
+$('rand').onclick=()=>{let n;do n=1+Math.floor(Math.random()*6);while(n===target);route(n)};
+function drawGraph(t){
+  const[x,w,h]=fit(gc);x.clearRect(0,0,w,h);x.font='12px Barlow,sans-serif';x.textAlign='center';
+  for(const[a,b]of E){const p=pos(a,w,h),q=pos(b,w,h);line(x,...p,...q,'#2f333c',1);x.fillStyle='#8d939e';x.fillText(len(a,b),(p[0]+q[0])/2,(p[1]+q[1])/2-3)}
+  const prog=still?99:(t-t0)/380;
+  for(let i=0;i<path.length-1;i++){const k=Math.min(1,Math.max(0,prog-i));if(!k)continue;const p=pos(path[i],w,h),q=pos(path[i+1],w,h);line(x,p[0],p[1],p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,RED,3)}
+  N.forEach((_,i)=>{const[px,py]=pos(i,w,h),on=i===0||i===target;dot(x,px,py,on?9+Math.sin(t/200):7,on?RED:'#c9cdd4');x.fillStyle='#eceef1';x.fillText(i?'P'+i:'Start',px,py+22)});
+}
+
+$('copy').onclick=e=>{const b=e.currentTarget;const fail=()=>b.textContent='Salin manual';try{navigator.clipboard.writeText('azizfirdaus644@gmail.com').then(()=>b.textContent='Tersalin',fail)}catch(_){fail()}};
+
+reset();
+addEventListener('resize',()=>{if(sl.clientWidth!==lw){lw=sl.clientWidth;reset()}});let lw=sl.clientWidth;
+(function loop(t){drawSky(still?0:t);drawSling();drawGraph(t);requestAnimationFrame(loop)})(0);
+})();
+</script>
+</body>
+</html>
